@@ -5,6 +5,11 @@ Run: July 2026, Corretto JDK 24 (Apple Silicon), BouncyCastle 1.85, clean
 Raw data: `kem-portability.csv`, `kem-rejection.csv`, `sig-portability.csv`,
 `sig-rejection.csv`.
 
+Re-verified 2026-07-20: the signature-rejection divergence (E2) reproduces
+identically on JDK 24.0.2, 25.0.2, and 26.0.1 against BC 1.85 and the
+1.86-SNAPSHOT beta (2026-07-19) — 21/21 divergent rows in every pairing.
+Raw CSVs from those runs are in `../results-verify-jdk*/`.
+
 ## Headline results
 
 1. **Post-quantum private keys are not portable from BouncyCastle to the JDK.**
