@@ -29,6 +29,11 @@ language runtime.
   on structurally malformed signatures (truncated, extended, empty, …) where
   BouncyCastle returns `false` — a portability and DoS-surface hazard for code
   that verifies untrusted signatures. Reproduces on all three ML-DSA sets.
+  **A third provider settles which side is the outlier:** the Amazon Corretto
+  Crypto Provider (ACCP 2.5.0, AWS-LC lineage) agrees with BouncyCastle and
+  returns `false`, so `SUN` is alone in throwing — across two independent
+  implementation lineages. 21 divergent rows; see
+  [threeway-accp/](threeway-accp/README.md).
 - **Both providers correctly implement ML-KEM implicit rejection** (FIPS 203) —
   a positive conformance result, including the same inherent single-bit
   ciphertext malleability rate.
@@ -69,10 +74,14 @@ failures — itself one of the documented methodology traps.
 
 ## Scope notes
 
-Two providers on one platform. SLH-DSA is BouncyCastle-only on JDK 24, so it is
-exercised for self-consistency but not differentially; adding liboqs-java (a
-native build) would give a 3-way differential and bring SLH-DSA into scope — the
-harness discovers providers at runtime, so no code change is needed. The
+The main Maven harness covers two providers on one platform. SLH-DSA is
+BouncyCastle-only on JDK 24, so it is exercised for self-consistency but not
+differentially; adding liboqs-java (a native build) would bring SLH-DSA into
+3-way scope — the harness discovers providers at runtime, so no code change is
+needed. A third provider *is* now covered for the ML-DSA verify-rejection
+question specifically, by the standalone [threeway-accp/](threeway-accp/README.md)
+programs (ACCP is native and platform-specific, so it is kept out of the
+portable Maven build). The
 mutations target decoder robustness, complementary to (not a replacement for)
 NIST ACVP known-answer conformance vectors.
 

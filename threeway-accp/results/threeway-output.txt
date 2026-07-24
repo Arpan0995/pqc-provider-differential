@@ -1,0 +1,35 @@
+== ML-DSA-44 ==
+  valid          BC=TRUE                   SUN=TRUE                   ACCP=TRUE                  
+  truncate-1     BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  truncate-half  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-1       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-block   BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-last-bit  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-first-bit BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  ones-all       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  zero-all       BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  empty          BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+== ML-DSA-65 ==
+  valid          BC=TRUE                   SUN=TRUE                   ACCP=TRUE                  
+  truncate-1     BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  truncate-half  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-1       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-block   BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-last-bit  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-first-bit BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  ones-all       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  zero-all       BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  empty          BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+== ML-DSA-87 ==
+  valid          BC=TRUE                   SUN=TRUE                   ACCP=TRUE                  
+  truncate-1     BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  truncate-half  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-1       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  extend-block   BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-last-bit  BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  flip-first-bit BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  ones-all       BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+  zero-all       BC=FALSE                  SUN=FALSE                  ACCP=FALSE                 
+  empty          BC=FALSE                  SUN=EXC:SignatureException ACCP=FALSE                    <<< DIVERGENCE
+
+class-level divergences: 21
