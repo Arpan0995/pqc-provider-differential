@@ -50,10 +50,12 @@ Three distinct native key classes, each verify serviced by the requested
 provider — no fallback, no key reuse. The public key is re-imported into each
 provider from the same X.509 SPKI bytes.
 
-Incidental interop positive (`ReverseInterop.java`): an ACCP-generated ML-DSA
-key + signature verifies under BC (`true`), so the BC↔ACCP pairing works in
-both directions — the divergence is purely in rejection behaviour, not in
-encoding or interoperability.
+Incidental interop positive: the BC↔ACCP pairing works in both directions —
+forward in the three-way run itself (the `valid` rows: ACCP verifies the
+BC-generated key + signature, `TRUE`), and reverse via `ReverseInterop.java`
+(an ACCP-generated ML-DSA key + signature verifies under BC, `true`). The
+divergence is purely in rejection behaviour, not in encoding or
+interoperability.
 
 ## Environment (as run 2026-07-24; identical output to the original 2026-07-23 run)
 
@@ -62,8 +64,13 @@ encoding or interoperability.
 - BouncyCastle: `bcprov-jdk18on-1.85.jar`
   sha256 `20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7`
 - ACCP: `AmazonCorrettoCryptoProvider v2.5.0` (self-reported via
-  `Provider.getVersionStr()`, see [results/accp-probe-output.txt](results/accp-probe-output.txt))
-  sha256 `7db5fbcf222a70d84958c9b91921cc79854542d75ccd28bb310cada72796813f`
+  `Provider.getVersionStr()`, see [results/accp-probe-output.txt](results/accp-probe-output.txt));
+  the exact jar is Maven Central's
+  `software.amazon.cryptools:AmazonCorrettoCryptoProvider:2.5.0` with
+  classifier `osx-aarch_64`, sha256
+  `7db5fbcf222a70d84958c9b91921cc79854542d75ccd28bb310cada72796813f`
+  (matches the `.jar.sha256` published on Central, so the artifact is
+  independently verifiable)
 
 The originally captured run (2026-07-23, reported in bc-java #2367) was
 re-executed on 2026-07-24 and reproduced **byte-for-byte identical** output.
@@ -76,11 +83,16 @@ Central: `software.amazon.cryptools:AmazonCorrettoCryptoProvider`.
 
 ```bash
 javac -cp .:accp.jar:bcprov-jdk18on-1.85.jar *.java
-java -cp .:accp.jar:bcprov-jdk18on-1.85.jar MlDsaThreeWay   # the differential
-java -cp .:accp.jar:bcprov-jdk18on-1.85.jar Verify3         # provenance check
-java -cp .:accp.jar:bcprov-jdk18on-1.85.jar ReverseInterop  # BC<->ACCP interop
-java -cp .:accp.jar:bcprov-jdk18on-1.85.jar Probe           # ACCP version + ML-DSA services
+J="java --enable-native-access=ALL-UNNAMED -cp .:accp.jar:bcprov-jdk18on-1.85.jar"
+$J MlDsaThreeWay   # the differential
+$J Verify3         # provenance check
+$J ReverseInterop  # BC<->ACCP interop
+$J Probe           # ACCP version + ML-DSA services
 ```
+
+(`--enable-native-access=ALL-UNNAMED` silences the JDK's restricted-method
+warnings when ACCP loads its native library; the results are identical
+without it.)
 
 Requires a JDK with built-in ML-DSA (JDK 24+, JEP 497) for the `SUN` arm.
 

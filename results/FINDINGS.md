@@ -38,6 +38,12 @@ Raw CSVs from those runs are in `../results-verify-jdk*/`.
    denial-of-service-surface concern for verifiers that accept untrusted
    signatures.
 
+   *Addendum (2026-07-24):* a third independent implementation, the Amazon
+   Corretto Crypto Provider 2.5.0 (AWS-LC lineage), agrees with BouncyCastle
+   (`false`, no throw) on every one of these rows, making `SUN` the sole
+   outlier among the three major Java ML-DSA providers. See
+   [../threeway-accp/](../threeway-accp/README.md).
+
 3. **Both providers correctly implement ML-KEM implicit rejection — a positive
    conformance result.** FIPS 203 requires that a same-length invalid ciphertext
    decapsulate to a pseudorandom secret rather than raising an error. Over 8
