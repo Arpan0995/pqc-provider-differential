@@ -6,7 +6,7 @@ Extends the BC-vs-JDK malformed-signature rejection divergence
 ML-DSA implementation**: the Amazon Corretto Crypto Provider (ACCP), which is
 built on AWS-LC.
 
-**Result: ACCP agrees with BouncyCastle — the JDK `SUN` provider is the sole
+**Result: ACCP agrees with BouncyCastle - the JDK `SUN` provider is the sole
 outlier.** On structurally malformed ML-DSA signatures, BC and ACCP both return
 `false` from `Signature.verify()`; `SUN` throws `SignatureException`. 21
 class-level divergences (7 structural mutations × 3 parameter sets). The two
@@ -15,7 +15,7 @@ AWS-LC's C), which is the point of adding the third data point: uniform-`false`
 is not a BouncyCastle idiosyncrasy.
 
 Signatures that are well-formed but wrong (`flip-first-bit`, `zero-all`, i.e.
-decodable-but-invalid) agree across all three — `false` everywhere. The
+decodable-but-invalid) agree across all three - `false` everywhere. The
 divergence is confined to inputs that fail structural decoding.
 
 | mutation | BC 1.85 | JDK `SUN` | ACCP 2.5.0 |
@@ -30,7 +30,7 @@ divergence is confined to inputs that fail structural decoding.
 
 Verbatim run output: [results/threeway-output.txt](results/threeway-output.txt).
 
-## Provenance — why this is not a silent-fallback artifact
+## Provenance - why this is not a silent-fallback artifact
 
 Cross-provider studies fail most often because a `Signature` request quietly
 falls through to a different provider, or because one provider's key object is
@@ -47,10 +47,10 @@ pins this down by printing, per provider, the provider actually servicing the
 | AmazonCorrettoCryptoProvider | AmazonCorrettoCryptoProvider | `com.amazon.corretto.crypto.provider.EvpMlDsaPublicKey` |
 
 Three distinct native key classes, each verify serviced by the requested
-provider — no fallback, no key reuse. The public key is re-imported into each
+provider - no fallback, no key reuse. The public key is re-imported into each
 provider from the same X.509 SPKI bytes.
 
-Incidental interop positive: the BC↔ACCP pairing works in both directions —
+Incidental interop positive: the BC↔ACCP pairing works in both directions -
 forward in the three-way run itself (the `valid` rows: ACCP verifies the
 BC-generated key + signature, `TRUE`), and reverse via `ReverseInterop.java`
 (an ACCP-generated ML-DSA key + signature verifies under BC, `true`). The
@@ -105,5 +105,5 @@ main build keeps `./run.sh` reproducible everywhere.
 Reported upstream in bc-java
 [#2367 (comment, 2026-07-23)](https://github.com/bcgit/bc-java/issues/2367#issuecomment-5054762101)
 as evidence for documenting BC's uniform-`false` behaviour rather than changing
-it. The converse question — whether the JDK `SUN` provider should align or
-document its throwing behaviour — is on the OpenJDK security-dev list.
+it. The converse question - whether the JDK `SUN` provider should align or
+document its throwing behaviour - is on the OpenJDK security-dev list.

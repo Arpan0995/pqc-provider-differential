@@ -1,4 +1,4 @@
-# Experiment Design — Cross-Provider Differential Testing of FIPS 203/204/205 in Java
+# Experiment Design - Cross-Provider Differential Testing of FIPS 203/204/205 in Java
 
 ## Motivation
 
@@ -6,7 +6,7 @@ JDK 24 shipped built-in ML-KEM (JEP 496) and ML-DSA (JEP 497), so the Java
 ecosystem now has at least two independent implementations of the NIST
 post-quantum standards: the JDK's (`SunJCE`/`SUN`) and BouncyCastle's. When two
 independent implementations of the same specification are fed identical inputs,
-agreement is strong evidence of correctness and disagreement is a finding —
+agreement is strong evidence of correctness and disagreement is a finding -
 either a spec ambiguity or an implementation defect. This is the differential
 testing methodology behind Wycheproof and frankencerts, applied here for the
 first time (to our knowledge) to the post-quantum algorithms in a mainstream
@@ -15,7 +15,7 @@ language runtime.
 ## Research questions
 
 - **RQ1 (interoperability):** Do the JDK and BouncyCastle agree on the valid
-  case — do keys, ciphertexts, and signatures produced by one provider
+  case - do keys, ciphertexts, and signatures produced by one provider
   interoperate with the other?
 - **RQ2 (rejection policy):** When fed structurally malformed or corrupted
   inputs, do the providers agree on accept vs. reject vs. exception?
@@ -38,15 +38,15 @@ a later JDK with SLH-DSA) automatically extends the differential.
 
 ## Experiments
 
-### E1 — Portability (positive interoperability)
+### E1 - Portability (positive interoperability)
 For every ordered provider pair (A, B) and every scheme, the harness measures:
 - **public-key import:** can B decode A's X.509 `SubjectPublicKeyInfo`?
 - **private-key import:** can B decode A's PKCS#8 `PrivateKeyInfo`?
 - **functional interop:** (KEM) A generates a key, B encapsulates against A's
-  re-imported public key, A decapsulates — do the shared secrets match?
+  re-imported public key, A decapsulates - do the shared secrets match?
   (SIG) A signs, B verifies with A's re-imported public key.
 
-### E2 — Rejection (differential agreement matrix)
+### E2 - Rejection (differential agreement matrix)
 Structure-aware mutations of a valid artifact are fed to every provider and the
 outcome recorded. The mutation set (deterministic, so inputs are byte-identical
 where the methodology allows): single-bit flips (first/middle/last), high-bit
@@ -84,7 +84,7 @@ recorded here because they are easy traps for anyone repeating this work.
    re-imported public key (SIG).
 3. **Probabilistic ciphertext malleability masquerades as divergence.** A single
    high-bit flip of an ML-KEM ciphertext byte is absorbed (yields the valid
-   secret) with a parameter-set-dependent probability — an inherent property of
+   secret) with a parameter-set-dependent probability - an inherent property of
    ML-KEM's ciphertext compression, identical across conforming providers, not a
    divergence. Multi-trial aggregation and policy-class comparison remove it.
 
